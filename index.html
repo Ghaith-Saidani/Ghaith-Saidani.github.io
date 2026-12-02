@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ghaith Saidani, data scientist et AI engineer</title>
+<title>Ghaith Saidani, data scientist & AI engineer</title>
 <meta name="description" content="Ghaith Saidani, ingénieur data scientist et AI engineer (Bac+5). Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
 <meta property="og:title" content="Ghaith Saidani, data scientist et AI engineer">
 <meta property="og:description" content="Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
@@ -41,6 +41,11 @@
   a:hover{color:var(--signal)}
   :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
   .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  html[lang=fr] .en, html[lang=en] .fr{display:none!important}
+  .lang{display:flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+  .lang button{font:600 .85rem var(--body);padding:5px 10px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .top .right{display:flex;align-items:center;gap:26px}
 
   /* top bar */
   .top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
@@ -157,26 +162,34 @@
 <div class="wrap">
   <header class="top">
     <a class="me" href="#">Ghaith Saidani</a>
-    <nav aria-label="Sections">
-      <a href="#projets">Projets</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#outils">Outils</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+        <a href="#parcours"><span class="fr">Parcours</span><span class="en">Experience</span></a>
+        <a href="#outils"><span class="fr">Outils</span><span class="en">Skills</span></a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-set="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </header>
 
   <div class="hero">
     <div>
       <h1>Ghaith<br>Saidani</h1>
-      <p class="role">Data scientist et AI engineer</p>
-      <p class="pitch">
-        Je construis des modèles qui repèrent ce qui cloche dans les données, des agents IA
+      <p class="role"><span class="fr">Data scientist et AI engineer</span><span class="en">Data scientist and AI engineer</span></p>
+      <p class="pitch fr">Je construis des modèles qui repèrent ce qui cloche dans les données, des agents IA
         qui tournent en local, et les pipelines Python/SQL qui les alimentent. Ingénieur Bac+5,
-        ESPRIT et M2 3iL.
-      </p>
-      <p class="avail">Disponible maintenant pour un CDI, partout en France</p>
+        ESPRIT et M2 3iL.</p>
+      <p class="pitch en">I build models that spot what's wrong in the data, AI agents that run locally,
+        and the Python/SQL pipelines that feed them. Master's-level engineering degree
+        (ESPRIT, M2 3iL).</p>
+      <p class="avail fr">Disponible maintenant pour un CDI, partout en France</p>
+      <p class="avail en">Available now for a full-time role, anywhere in France</p>
       <div class="actions">
-        <a class="btn solid" href="mailto:ghaithx@hotmail.fr">Écrire un e-mail</a>
+        <a class="btn solid" href="mailto:ghaithx@hotmail.fr"><span class="fr">Écrire un e-mail</span><span class="en">Send an email</span></a>
         <a class="btn" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -184,15 +197,15 @@
 
     <figure class="plot" aria-label="Démonstration de détection d'anomalies">
       <div class="plot-head">
-        <strong>Détection d'anomalies en direct</strong>
-        <span id="count">calcul…</span>
+        <strong><span class="fr">Détection d'anomalies en direct</span><span class="en">Live anomaly detection</span></strong>
+        <span id="count"></span>
       </div>
       <svg id="chart" viewBox="0 0 560 280" role="img" aria-labelledby="chart-desc">
         <desc id="chart-desc">Série temporelle simulée : les points rouges sont les valeurs qui sortent de la bande de trois écarts-types autour de la moyenne glissante.</desc>
       </svg>
       <figcaption class="plot-foot">
-        <span>Série simulée, z-score sur moyenne glissante (fenêtre de 20 points, seuil 3σ)</span>
-        <button type="button" id="regen">Nouvelle série</button>
+        <span class="fr">Série simulée, z-score sur moyenne glissante (fenêtre de 20 points, seuil 3σ)</span><span class="en">Simulated series, rolling z-score (20-point window, 3σ threshold)</span>
+        <button type="button" id="regen"><span class="fr">Nouvelle série</span><span class="en">New series</span></button>
       </figcaption>
     </figure>
   </div>
@@ -200,71 +213,84 @@
 
 <section id="projets">
   <div class="wrap">
-    <h2>Projets</h2>
+    <h2><span class="fr">Projets</span><span class="en">Projects</span></h2>
     <div class="sheet">
 
       <article class="proj">
         <div>
-          <h3>Vision, un assistant IA multi-agents qui tourne en local</h3>
-          <p class="when">2026, projet personnel</p>
-          <p>Un assistant qui garde la mémoire des échanges, cherche sur le web en citant ses sources, modifie du code dans une copie isolée et demande l'accord avant toute action risquée. Tout tourne sur un PC avec un GPU de 4 Go.</p>
-          <p class="stack">Python, Ollama (Qwen3), FastAPI, React, SQLite, Docker, développé avec Claude Code</p>
-          <div class="links"><a href="https://github.com/Ghaith-Saidani/local-agents" target="_blank" rel="noopener">Voir le code</a></div>
+          <h3><span class="fr">Vision, un assistant IA multi-agents qui tourne en local</span><span class="en">Vision, a multi-agent AI assistant that runs locally</span></h3>
+          <p class="when"><span class="fr">2026, projet personnel</span><span class="en">2026, personal project</span></p>
+          <p class="fr">Un assistant qui garde la mémoire des échanges, cherche sur le web en citant ses sources, modifie du code dans une copie isolée et demande l'accord avant toute action risquée. Tout tourne sur un PC avec un GPU de 4 Go.</p><p class="en">An assistant that remembers past conversations, researches the web with cited sources, edits code in an isolated copy and asks for approval before anything risky. Everything runs on a PC with a 4 GB GPU.</p>
+          <p class="stack">Python, Ollama (Qwen3), FastAPI, React, SQLite, Docker, <span class="fr">développé avec Claude Code</span><span class="en">built with Claude Code</span></p>
+          <div class="links"><a href="https://github.com/Ghaith-Saidani/local-agents" target="_blank" rel="noopener"><span class="fr">Voir le code</span><span class="en">View the code</span></a></div>
         </div>
         <ul>
-          <li>Agents spécialisés : recherche web, code, opérations PC, planification</li>
-          <li>Routage entre LLM local et modèles cloud gratuits, avec repli automatique</li>
-          <li>Mémoire par embeddings et <span class="fact">fine-tuning LoRA</span> évalué sur un jeu de test dédié</li>
-          <li>Sandbox Docker sans réseau et <span class="fact">137 tests</span></li>
+          <li class="fr">Agents spécialisés : recherche web, code, opérations PC, planification</li>
+          <li class="en">Specialized agents for web research, coding, PC operations and scheduling</li>
+          <li class="fr">Routage entre LLM local et modèles cloud gratuits, avec repli automatique</li>
+          <li class="en">Routing between a local LLM and free cloud models, with automatic fallback</li>
+          <li class="fr">Mémoire par embeddings et <span class="fact">fine-tuning LoRA</span> évalué sur un jeu de test dédié</li>
+          <li class="en">Embedding-based memory and <span class="fact">LoRA fine-tuning</span> evaluated on a held-out test set</li>
+          <li class="fr">Sandbox Docker sans réseau et <span class="fact">137 tests</span></li>
+          <li class="en">Network-isolated Docker sandbox and <span class="fact">137 tests</span></li>
         </ul>
       </article>
 
       <article class="proj">
         <div>
-          <h3>KBR, plateforme data et scores de risque</h3>
-          <p class="when">2026, stage de fin d'études</p>
-          <p>Une plateforme complète pour une association : collecte des données, traitement, détection des comportements anormaux et tableaux de bord pour l'équipe.</p>
+          <h3><span class="fr">KBR, plateforme data et scores de risque</span><span class="en">KBR, a data platform with risk scoring</span></h3>
+          <p class="when"><span class="fr">2026, stage de fin d'études</span><span class="en">2026, final-year internship</span></p>
+          <p class="fr">Une plateforme complète pour une association : collecte des données, traitement, détection des comportements anormaux et tableaux de bord pour l'équipe.</p><p class="en">A complete platform for an organization: data collection, processing, detection of abnormal behavior and dashboards for the team.</p>
           <p class="stack">FastAPI, PostgreSQL, React/TypeScript, Scikit-learn, Prometheus, Grafana</p>
           <div class="links">
-            <a href="https://kbr-five.vercel.app" target="_blank" rel="noopener">Voir la démo</a>
-            <a href="https://github.com/Ghaith-Saidani/KBR" target="_blank" rel="noopener">Voir le code</a>
+            <a href="https://kbr-five.vercel.app" target="_blank" rel="noopener"><span class="fr">Voir la démo</span><span class="en">View the demo</span></a>
+            <a href="https://github.com/Ghaith-Saidani/KBR" target="_blank" rel="noopener"><span class="fr">Voir le code</span><span class="en">View the code</span></a>
           </div>
         </div>
         <ul>
-          <li>Pipelines batch et streaming sur journaux HTTP et événements métier</li>
-          <li>Scores de risque par <span class="fact">Isolation Forest</span>, recalculés automatiquement</li>
-          <li>Suivi de la latence p95 et des erreurs dans Grafana</li>
+          <li class="fr">Pipelines batch et streaming sur journaux HTTP et événements métier</li>
+          <li class="en">Batch and streaming pipelines over HTTP logs and business events</li>
+          <li class="fr">Scores de risque par <span class="fact">Isolation Forest</span>, recalculés automatiquement</li>
+          <li class="en">Risk scores from an <span class="fact">Isolation Forest</span>, refreshed automatically</li>
+          <li class="fr">Suivi de la latence p95 et des erreurs dans Grafana</li>
+          <li class="en">p95 latency and error tracking in Grafana</li>
           <li><span class="fact">310 tests</span> pytest, Docker Compose</li>
         </ul>
       </article>
 
       <article class="proj">
         <div>
-          <h3>Prédire le départ des clients, de l'entraînement à l'API</h3>
+          <h3><span class="fr">Prédire le départ des clients, de l'entraînement à l'API</span><span class="en">Predicting customer churn, from training to API</span></h3>
           <p class="when">2025</p>
-          <p>Un modèle de churn sur des données télécom, industrialisé avec MLflow : chaque entraînement est tracé, versionné et servi par une API.</p>
+          <p class="fr">Un modèle de churn sur des données télécom, industrialisé avec MLflow : chaque entraînement est tracé, versionné et servi par une API.</p><p class="en">A churn model on telecom data, productionized with MLflow: every training run is tracked, versioned and served through an API.</p>
           <p class="stack">Scikit-learn, MLflow, FastAPI, Streamlit, Docker, Elasticsearch</p>
-          <div class="links"><a href="https://github.com/Ghaith-Saidani/MLflow" target="_blank" rel="noopener">Voir le code</a></div>
+          <div class="links"><a href="https://github.com/Ghaith-Saidani/MLflow" target="_blank" rel="noopener"><span class="fr">Voir le code</span><span class="en">View the code</span></a></div>
         </div>
         <ul>
-          <li>Random Forest avec rééquilibrage SMOTEENN</li>
-          <li><span class="fact">ROC-AUC 0,89</span> et <span class="fact">F1 0,84</span></li>
-          <li>API conteneurisée, CI/CD et interface Streamlit</li>
+          <li class="fr">Random Forest avec rééquilibrage SMOTEENN</li>
+          <li class="en">Random Forest with SMOTEENN rebalancing</li>
+          <li class="fr"><span class="fact">ROC-AUC 0,89</span> et <span class="fact">F1 0,84</span></li>
+          <li class="en"><span class="fact">ROC-AUC 0.89</span> and <span class="fact">F1 0.84</span></li>
+          <li class="fr">API conteneurisée, CI/CD et interface Streamlit</li>
+          <li class="en">Containerized API, CI/CD and Streamlit interface</li>
         </ul>
       </article>
 
       <article class="proj">
         <div>
-          <h3>Due diligence crypto automatisée</h3>
-          <p class="when">2026, projet d'équipe</p>
-          <p>Évaluer les risques d'un projet crypto en croisant des sources web, des documents et un graphe de relations.</p>
+          <h3><span class="fr">Due diligence crypto automatisée</span><span class="en">Automated crypto due diligence</span></h3>
+          <p class="when"><span class="fr">2026, projet d'équipe</span><span class="en">2026, team project</span></p>
+          <p class="fr">Évaluer les risques d'un projet crypto en croisant des sources web, des documents et un graphe de relations.</p><p class="en">Assessing the risks of a crypto project by cross-checking web sources, documents and a relationship graph.</p>
           <p class="stack">LangChain, RAG, NLP, Neo4j, PostgreSQL</p>
-          <div class="links"><a href="https://github.com/eya-sheikhrouhou/Due_Diligence" target="_blank" rel="noopener">Voir le code</a></div>
+          <div class="links"><a href="https://github.com/eya-sheikhrouhou/Due_Diligence" target="_blank" rel="noopener"><span class="fr">Voir le code</span><span class="en">View the code</span></a></div>
         </div>
         <ul>
-          <li>Collecte multi-sources par scraping</li>
-          <li>Analyse documentaire par <span class="fact">RAG</span></li>
-          <li>Stockage relationnel et graphe</li>
+          <li class="fr">Collecte multi-sources par scraping</li>
+          <li class="en">Multi-source collection by scraping</li>
+          <li class="fr">Analyse documentaire par <span class="fact">RAG</span></li>
+          <li class="en">Document analysis with <span class="fact">RAG</span></li>
+          <li class="fr">Stockage relationnel et graphe</li>
+          <li class="en">Relational and graph storage</li>
         </ul>
       </article>
 
@@ -274,31 +300,31 @@
 
 <section id="parcours">
   <div class="wrap">
-    <h2>Parcours</h2>
+    <h2><span class="fr">Parcours</span><span class="en">Experience</span></h2>
     <div class="tl">
       <div class="job">
-        <span class="date">juin à déc.<br>2026</span>
+        <span class="date"><span class="fr">juin à déc.<br>2026</span><span class="en">Jun to Dec<br>2026</span></span>
         <h3>KBR, Knights of Bizertin Rise</h3>
-        <div class="what">Stage de fin d'études en data, IA et développement full stack</div>
-        <p>Cadrage des besoins, plateforme FastAPI/PostgreSQL/React, pipelines avec contrôles qualité, détection d'anomalies et monitoring.</p>
+        <div class="what"><span class="fr">Stage de fin d'études en data, IA et développement full stack</span><span class="en">Final-year intern in data, AI and full-stack development</span></div>
+        <p class="fr">Cadrage des besoins, plateforme FastAPI/PostgreSQL/React, pipelines avec contrôles qualité, détection d'anomalies et monitoring.</p><p class="en">Requirements gathering, a FastAPI/PostgreSQL/React platform, pipelines with data quality checks, anomaly detection and monitoring.</p>
       </div>
       <div class="job">
-        <span class="date">janv. à août<br>2026</span>
+        <span class="date"><span class="fr">janv. à août<br>2026</span><span class="en">Jan to Aug<br>2026</span></span>
         <h3>Starz Electronics</h3>
-        <div class="what">Développeur data et infrastructure, en freelance</div>
-        <p>Outils Python qui automatisent la réconciliation des factures et la gestion des stocks, avec contrôles de cohérence.</p>
+        <div class="what"><span class="fr">Développeur data et infrastructure, en freelance</span><span class="en">Freelance data and infrastructure developer</span></div>
+        <p class="fr">Outils Python qui automatisent la réconciliation des factures et la gestion des stocks, avec contrôles de cohérence.</p><p class="en">Python tools that automate invoice reconciliation and inventory management, with consistency checks.</p>
       </div>
       <div class="job">
-        <span class="date">juin à août<br>2025</span>
+        <span class="date"><span class="fr">juin à août<br>2025</span><span class="en">Jun to Aug<br>2025</span></span>
         <h3>Capgemini Engineering</h3>
-        <div class="what">Stage data / ML engineer et computer vision</div>
-        <p>Extraction d'informations à partir de documents scannés (OpenCV, Tesseract, LayoutLM, LLM Qwen) et suivi dans Power BI.</p>
+        <div class="what"><span class="fr">Stage data / ML engineer et computer vision</span><span class="en">Data / ML engineering and computer vision intern</span></div>
+        <p class="fr">Extraction d'informations à partir de documents scannés (OpenCV, Tesseract, LayoutLM, LLM Qwen) et suivi dans Power BI.</p><p class="en">Information extraction from scanned documents (OpenCV, Tesseract, LayoutLM, Qwen LLM) with tracking in Power BI.</p>
       </div>
       <div class="job">
-        <span class="date">juil. à août<br>2024</span>
+        <span class="date"><span class="fr">juil. à août<br>2024</span><span class="en">Jul to Aug<br>2024</span></span>
         <h3>STMicroelectronics</h3>
-        <div class="what">Stage en développement logiciel</div>
-        <p>Preuve de concept de migration d'un outil industriel de Java/JavaFX vers C++/Qt.</p>
+        <div class="what"><span class="fr">Stage en développement logiciel</span><span class="en">Software development intern</span></div>
+        <p class="fr">Preuve de concept de migration d'un outil industriel de Java/JavaFX vers C++/Qt.</p><p class="en">Proof of concept for migrating an industrial tool from Java/JavaFX to C++/Qt.</p>
       </div>
     </div>
   </div>
@@ -306,41 +332,41 @@
 
 <section id="outils">
   <div class="wrap">
-    <h2>Outils</h2>
+    <h2><span class="fr">Outils</span><span class="en">Skills</span></h2>
     <div class="sheet tools">
-      <div><h3>Données</h3><p>Python, Pandas, NumPy, SQL, PostgreSQL, BigQuery, Airflow, dbt, Spark, R</p></div>
-      <div><h3>Machine learning et IA</h3><p>Scikit-learn, PyTorch, XGBoost, Isolation Forest, NLP, LLM, RAG, LangChain, LangGraph, Ollama</p></div>
-      <div><h3>Statistiques</h3><p>Tests d'hypothèses, régression, ACP, séries temporelles et ARIMA, Monte-Carlo</p></div>
+      <div><h3><span class="fr">Données</span><span class="en">Data</span></h3><p>Python, Pandas, NumPy, SQL, PostgreSQL, BigQuery, Airflow, dbt, Spark, R</p></div>
+      <div><h3><span class="fr">Machine learning et IA</span><span class="en">Machine learning and AI</span></h3><p>Scikit-learn, PyTorch, XGBoost, Isolation Forest, NLP, LLM, RAG, LangChain, LangGraph, Ollama</p></div>
+      <div><h3><span class="fr">Statistiques</span><span class="en">Statistics</span></h3><p class="fr">Tests d'hypothèses, régression, ACP, séries temporelles et ARIMA, Monte-Carlo</p><p class="en">Hypothesis testing, regression, PCA, time series and ARIMA, Monte Carlo</p></div>
       <div><h3>MLOps</h3><p>MLflow, Docker, FastAPI, GitLab CI, pytest, Git, Linux, AWS</p></div>
-      <div><h3>Restitution</h3><p>Power BI (DAX, Power Query), Grafana, Streamlit</p></div>
-      <div><h3>Langues</h3><p>Français et anglais, niveau C1</p></div>
+      <div><h3><span class="fr">Restitution</span><span class="en">Reporting</span></h3><p>Power BI (DAX, Power Query), Grafana, Streamlit</p></div>
+      <div><h3><span class="fr">Langues</span><span class="en">Languages</span></h3><p class="fr">Français et anglais, niveau C1</p><p class="en">French and English, C1 level</p></div>
     </div>
   </div>
 </section>
 
 <section id="formation">
   <div class="wrap">
-    <h2>Formation</h2>
+    <h2><span class="fr">Formation</span><span class="en">Education</span></h2>
     <div class="edu">
       <div class="sheet">
         <span class="yrs">2025 – 2026</span>
         <h3>3iL Ingénieurs, Limoges</h3>
-        <p>Master 2 Manager de solutions digitales et data, RNCP niveau 7</p>
+        <p class="fr">Master 2 Manager de solutions digitales et data, RNCP niveau 7</p><p class="en">Master's degree in digital and data solutions management (RNCP level 7)</p>
       </div>
       <div class="sheet">
         <span class="yrs">2021 – 2026</span>
         <h3>ESPRIT, Tunis</h3>
-        <p>Diplôme d'ingénieur en informatique, spécialisation data science, CTI et EUR-ACE</p>
+        <p class="fr">Diplôme d'ingénieur en informatique, spécialisation data science, CTI et EUR-ACE</p><p class="en">Master's-level engineering degree in computer science, data science track (CTI and EUR-ACE accredited)</p>
       </div>
     </div>
-    <p class="certs"><strong>Certifications :</strong> NVIDIA DLI (NLP, deep learning), AWS Academy Cloud Foundations, bloc Big Data validé (RNCP, 3iL).</p>
+    <p class="certs fr"><strong>Certifications :</strong> NVIDIA DLI (NLP, deep learning), AWS Academy Cloud Foundations, bloc Big Data validé (RNCP, 3iL).</p><p class="certs en"><strong>Certifications:</strong> NVIDIA DLI (NLP, deep learning), AWS Academy Cloud Foundations, Big Data certification block (RNCP, 3iL).</p>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2>Vous cherchez un data scientist ?</h2>
-    <p>Je suis disponible tout de suite pour un CDI en data science, data engineering ou IA, en Île-de-France ou ailleurs en France.</p>
+    <h2><span class="fr">Vous cherchez un data scientist ?</span><span class="en">Looking for a data scientist?</span></h2>
+    <p class="fr">Je suis disponible tout de suite pour un CDI en data science, data engineering ou IA, en Île-de-France ou ailleurs en France.</p><p class="en">I'm available now for a full-time role in data science, data engineering or AI, in the Paris area or anywhere else in France.</p>
     <div class="actions">
       <a class="btn solid" href="mailto:ghaithx@hotmail.fr">ghaithx@hotmail.fr</a>
       <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
@@ -400,8 +426,23 @@
       t.textContent=`z = ${z}`;g.appendChild(t);
       svg.appendChild(g);
     });
-    countEl.textContent=`${hits.length} anomalie${hits.length>1?'s':''} sur ${N} points`;
+    countEl.dataset.n=hits.length; label();
   }
+  function label(){const n=+countEl.dataset.n;countEl.textContent=document.documentElement.lang==='en'?`${n} anomal${n>1?'ies':'y'} in ${N} points`:`${n} anomalie${n>1?'s':''} sur ${N} points`;}
+  const META={fr:{title:'Ghaith Saidani, data scientist et AI engineer',desc:"Ghaith Saidani, ingénieur data scientist et AI engineer (Bac+5). Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France."},
+              en:{title:'Ghaith Saidani, data scientist and AI engineer',desc:'Ghaith Saidani, data scientist and AI engineer with a master\'s-level engineering degree. Anomaly detection, LLMs and AI agents, data pipelines. Available for a full-time role in France.'}};
+  function setLang(l,save){
+    document.documentElement.lang=l;document.title=META[l].title;
+    document.querySelector('meta[name=description]').content=META[l].desc;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+    if(countEl.dataset.n!==undefined) label();
+    if(save){try{localStorage.setItem('lang',l)}catch(e){} const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set,true)));
+  let init=new URLSearchParams(location.search).get('lang');
+  if(!init){try{init=localStorage.getItem('lang')}catch(e){}}
+  if(!init) init=(navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';
+  setLang(init==='en'?'en':'fr',false);
   document.getElementById('regen').addEventListener('click',draw);
   draw();
 })();
