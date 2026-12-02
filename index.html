@@ -3,282 +3,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ghaith Saidani — Data Scientist & AI Engineer</title>
-<meta name="description" content="Ghaith Saidani, ingénieur Data Scientist / AI Engineer (Bac+5). Machine learning, LLM, agents IA, pipelines de données. Disponible immédiatement pour un CDI en France.">
-<meta property="og:title" content="Ghaith Saidani — Data Scientist & AI Engineer">
-<meta property="og:description" content="Machine learning, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
+<title>Ghaith Saidani, data scientist et AI engineer</title>
+<meta name="description" content="Ghaith Saidani, ingénieur data scientist et AI engineer (Bac+5). Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
+<meta property="og:title" content="Ghaith Saidani, data scientist et AI engineer">
+<meta property="og:description" content="Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
 <meta property="og:url" content="https://ghaith-saidani.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#ffffff; --soft:#f6f7f9; --line:#e6e8ec;
-    --text:#0f172a; --muted:#5b6475; --faint:#8a93a3;
-    --accent:#2563eb; --accent-soft:#eff4ff; --ok:#16a34a;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1117; --soft:#151b24; --line:#262d38;
-      --text:#e8ecf2; --muted:#a3acba; --faint:#7d8696;
-      --accent:#6ea8ff; --accent-soft:#16213a; --ok:#4ade80;
-    }
+    --paper:#f3f6fa;
+    --grid:#dfe7f1;
+    --grid-major:#cbd8e8;
+    --ink:#13233f;
+    --muted:#52627b;
+    --series:#2f5d9e;
+    --signal:#d6246e;
+    --band:#e3ebf6;
+    --display:'Bricolage Grotesque',system-ui,sans-serif;
+    --body:'Public Sans',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  body{
+    font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink);text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
+  a:hover{color:var(--signal)}
+  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
 
-  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  nav .name{font-weight:600;color:var(--text)}
-  nav .links{display:flex;gap:24px;font-size:.92rem}
-  nav .links a{color:var(--muted)}
-  nav .links a:hover{color:var(--text);text-decoration:none}
-  @media(max-width:640px){nav .links{display:none}}
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+  .top .me{font-family:var(--display);font-weight:600;font-size:1.05rem;text-decoration:none}
+  .top nav{display:flex;gap:26px;font-size:.95rem}
+  .top nav a{text-decoration:none;color:var(--muted)}
+  .top nav a:hover{color:var(--ink)}
+  @media(max-width:700px){.top nav{display:none}}
 
-  header{padding:96px 0 72px}
-  .status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--muted);margin-bottom:24px}
-  .status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-  h1{font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.1;font-weight:700;letter-spacing:-.03em}
-  .title{font-size:clamp(1.25rem,3vw,1.5rem);color:var(--muted);font-weight:500;margin-top:8px}
-  .intro{max-width:640px;font-size:1.08rem;color:var(--muted);margin:28px 0 32px}
-  .intro strong{color:var(--text);font-weight:600}
-  .buttons{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:500;font-size:.95rem;border:1px solid var(--line);color:var(--text)}
-  .btn:hover{text-decoration:none;border-color:var(--text)}
-  .btn.main{background:var(--text);color:var(--bg);border-color:var(--text)}
-  .btn.main:hover{opacity:.88}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:56px 0 96px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:24px}}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,8vw,5.6rem);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
+  .role{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:400;color:var(--muted);margin-top:18px;letter-spacing:-.01em}
+  .pitch{max-width:34em;margin:26px 0 22px}
+  .avail{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:30px}
+  .avail::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(214,36,110,.15)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:12px 20px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+  .btn:hover{color:var(--paper);background:var(--ink)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--signal);border-color:var(--signal)}
 
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:32px}
+  /* chart */
+  .plot{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:20px 20px 16px;box-shadow:8px 8px 0 var(--ink)}
+  .plot-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .plot-head strong{font-family:var(--display);font-size:1.1rem}
+  .plot-head span{font-size:.9rem;color:var(--muted)}
+  .plot svg{display:block;width:100%;height:auto;overflow:visible}
+  .plot .line{fill:none;stroke:var(--series);stroke-width:2;stroke-linejoin:round}
+  .plot .band{fill:var(--band)}
+  .plot .mean{fill:none;stroke:var(--series);stroke-width:1;stroke-dasharray:3 4;opacity:.5}
+  .plot .hit{fill:var(--signal)}
+  .plot .ring{fill:none;stroke:var(--signal);stroke-width:2}
+  .plot .tag{font:600 12px var(--body);fill:var(--signal)}
+  .plot .axis{stroke:var(--ink);stroke-width:1.5}
+  .plot-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.88rem;color:var(--muted)}
+  .plot-foot button{font:600 .88rem var(--body);color:var(--ink);background:none;border:2px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer}
+  .plot-foot button:hover{background:var(--ink);color:#fff}
+  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s ease-out forwards}
+  .pop{opacity:0;animation:pop .35s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.draw,.pop{animation:none;stroke-dashoffset:0;opacity:1}}
 
-  .project{padding:28px;border:1px solid var(--line);border-radius:14px;margin-bottom:16px;transition:border-color .2s}
-  .project:hover{border-color:var(--faint)}
-  .project.top{background:var(--soft)}
-  .p-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .project h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
-  .year{font-size:.85rem;color:var(--faint)}
-  .project .sum{color:var(--muted);margin:8px 0 14px}
-  .project ul{list-style:none;margin-bottom:16px}
-  .project li{position:relative;padding-left:18px;color:var(--muted);font-size:.95rem;margin-bottom:4px}
-  .project li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .project li strong{color:var(--text);font-weight:600}
-  .p-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.88rem}
-  .stack{color:var(--faint)}
-  .p-links{display:flex;gap:16px;font-weight:500}
-  .pill{display:inline-block;font-size:.75rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  /* sections */
+  section{padding:88px 0}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,3.2rem);letter-spacing:-.03em;line-height:1;margin-bottom:48px}
+  .sheet{background:rgba(255,255,255,.88);border:2px solid var(--ink);border-radius:6px}
 
-  .row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:20px 0}
-  .row + .row{border-top:1px solid var(--line)}
-  .row .date{font-size:.88rem;color:var(--faint);padding-top:2px}
-  .row h3{font-size:1.05rem;font-weight:600}
-  .row .role{color:var(--muted);font-size:.95rem}
-  .row p.desc{color:var(--muted);font-size:.95rem;margin-top:8px}
-  @media(max-width:640px){.row{grid-template-columns:1fr;gap:4px}}
+  /* projects */
+  .proj{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:40px;border-bottom:2px solid var(--ink)}
+  .proj:last-child{border-bottom:0}
+  @media(max-width:820px){.proj{grid-template-columns:1fr;gap:18px;padding:28px}}
+  .proj h3{font-family:var(--display);font-size:1.75rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .proj .when{color:var(--muted);font-size:.92rem;margin:6px 0 14px}
+  .proj p{color:var(--muted)}
+  .proj ul{list-style:none}
+  .proj li{padding:8px 0 8px 22px;position:relative;border-bottom:1px dashed var(--grid-major)}
+  .proj li:last-child{border-bottom:0}
+  .proj li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;border:2px solid var(--signal)}
+  .proj .stack{margin-top:16px;font-size:.92rem;color:var(--muted)}
+  .proj .links{margin-top:14px;display:flex;gap:20px;font-weight:600}
+  .proj .fact{font-family:var(--display);font-weight:800;color:var(--signal);font-size:1.05em}
 
-  .skills{display:grid;grid-template-columns:160px 1fr;row-gap:14px;column-gap:24px}
-  .skills dt{font-weight:600;font-size:.95rem}
-  .skills dd{color:var(--muted);font-size:.95rem}
-  @media(max-width:640px){.skills{grid-template-columns:1fr;row-gap:2px}.skills dd{margin-bottom:12px}}
+  /* timeline: an x-axis turned vertical */
+  .tl{position:relative;padding-left:150px}
+  .tl::before{content:"";position:absolute;left:120px;top:6px;bottom:6px;width:2px;background:var(--ink)}
+  .job{position:relative;padding-bottom:44px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-36px;top:9px;width:14px;height:2px;background:var(--ink)}
+  .job .date{position:absolute;left:-150px;top:0;width:104px;text-align:right;font-size:.9rem;color:var(--muted);line-height:1.35}
+  .job h3{font-family:var(--display);font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+  .job .what{font-weight:500}
+  .job p{color:var(--muted);max-width:40em;margin-top:6px}
+  @media(max-width:640px){
+    .tl{padding-left:24px}.tl::before{left:0}
+    .job::before{left:-24px;width:12px}
+    .job .date{position:static;text-align:left;width:auto;display:block;margin-bottom:2px}
+  }
 
-  .contact p{font-size:1.08rem;color:var(--muted);max-width:560px;margin-bottom:24px}
-  footer{padding:32px 0 48px;color:var(--faint);font-size:.85rem;border-top:1px solid var(--line)}
+  /* tools */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .tools div{padding:28px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .tools div:nth-child(3n){border-right:0}
+  .tools div:nth-last-child(-n+3){border-bottom:0}
+  .tools h3{font-family:var(--display);font-size:1.15rem;font-weight:600;margin-bottom:8px}
+  .tools p{color:var(--muted);font-size:.95rem}
+  @media(max-width:820px){
+    .tools{grid-template-columns:1fr}
+    .tools div{border-right:0;border-bottom:2px solid var(--ink)!important}
+    .tools div:last-child{border-bottom:0!important}
+  }
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:720px){.edu{grid-template-columns:1fr}}
+  .edu div{padding:28px}
+  .edu h3{font-family:var(--display);font-size:1.2rem;font-weight:600}
+  .edu .yrs{color:var(--signal);font-weight:600;font-size:.92rem}
+  .edu p{color:var(--muted)}
+  .certs{margin-top:24px;max-width:46em;color:var(--muted)}
+  .certs strong{color:var(--ink)}
+
+  /* contact */
+  .contact{padding:120px 0 140px}
+  .contact h2{font-size:clamp(2.6rem,7vw,4.6rem);max-width:12em}
+  .contact p{max-width:32em;margin:-20px 0 32px;color:var(--muted);font-size:1.1rem}
+  footer{padding:28px 0;font-size:.88rem;color:var(--muted);border-top:2px solid var(--ink)}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="name" href="#">Ghaith Saidani</a>
-    <div class="links">
+<div class="wrap">
+  <header class="top">
+    <a class="me" href="#">Ghaith Saidani</a>
+    <nav aria-label="Sections">
       <a href="#projets">Projets</a>
-      <a href="#experience">Expérience</a>
-      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#outils">Outils</a>
       <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Ghaith<br>Saidani</h1>
+      <p class="role">Data scientist et AI engineer</p>
+      <p class="pitch">
+        Je construis des modèles qui repèrent ce qui cloche dans les données, des agents IA
+        qui tournent en local, et les pipelines Python/SQL qui les alimentent. Ingénieur Bac+5,
+        ESPRIT et M2 3iL.
+      </p>
+      <p class="avail">Disponible maintenant pour un CDI, partout en France</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:ghaithx@hotmail.fr">Écrire un e-mail</a>
+        <a class="btn" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-  </div>
-</nav>
 
-<main class="wrap">
-
-<header>
-  <div class="status"><i></i>Disponible immédiatement · CDI · Mobile partout en France</div>
-  <h1>Ghaith Saidani</h1>
-  <div class="title">Data Scientist &amp; AI Engineer</div>
-  <p class="intro">
-    Ingénieur Bac+5 (ESPRIT · M2 3iL), spécialisé en Data Science. Je construis des solutions data
-    de bout en bout : <strong>machine learning</strong>, <strong>LLM et agents IA</strong>,
-    <strong>pipelines de données</strong> en Python/SQL, et tableaux de bord clairs pour les équipes métier.
-  </p>
-  <div class="buttons">
-    <a class="btn main" href="mailto:ghaithx@hotmail.fr">Me contacter</a>
-    <a class="btn" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
+    <figure class="plot" aria-label="Démonstration de détection d'anomalies">
+      <div class="plot-head">
+        <strong>Détection d'anomalies en direct</strong>
+        <span id="count">calcul…</span>
+      </div>
+      <svg id="chart" viewBox="0 0 560 280" role="img" aria-labelledby="chart-desc">
+        <desc id="chart-desc">Série temporelle simulée : les points rouges sont les valeurs qui sortent de la bande de trois écarts-types autour de la moyenne glissante.</desc>
+      </svg>
+      <figcaption class="plot-foot">
+        <span>Série simulée, z-score sur moyenne glissante (fenêtre de 20 points, seuil 3σ)</span>
+        <button type="button" id="regen">Nouvelle série</button>
+      </figcaption>
+    </figure>
   </div>
-</header>
+</div>
 
 <section id="projets">
-  <h2>Projets</h2>
+  <div class="wrap">
+    <h2>Projets</h2>
+    <div class="sheet">
 
-  <article class="project top">
-    <div class="p-head">
-      <h3>Vision — assistant IA multi-agents local<span class="pill">Nouveau</span></h3>
-      <span class="year">2026</span>
-    </div>
-    <p class="sum">Un assistant IA qui tourne entièrement sur un PC : il se souvient, cherche sur le web avec des sources, modifie du code en sécurité et demande avant toute action risquée.</p>
-    <ul>
-      <li><strong>Plusieurs agents</strong> coordonnés : recherche web, code, opérations sur le PC, planification</li>
-      <li><strong>LLM local</strong> (Ollama, Qwen3) avec repli automatique sur des modèles cloud</li>
-      <li><strong>Mémoire</strong> par embeddings et <strong>fine-tuning LoRA</strong> évalué sur un jeu de test</li>
-      <li>Exécution isolée dans Docker, validation humaine, <strong>137 tests</strong></li>
-    </ul>
-    <div class="p-foot">
-      <span class="stack">Python · Ollama · FastAPI · React · Docker · Claude Code</span>
-      <span class="p-links"><a href="https://github.com/Ghaith-Saidani/local-agents" target="_blank" rel="noopener">Code →</a></span>
-    </div>
-  </article>
+      <article class="proj">
+        <div>
+          <h3>Vision, un assistant IA multi-agents qui tourne en local</h3>
+          <p class="when">2026, projet personnel</p>
+          <p>Un assistant qui garde la mémoire des échanges, cherche sur le web en citant ses sources, modifie du code dans une copie isolée et demande l'accord avant toute action risquée. Tout tourne sur un PC avec un GPU de 4 Go.</p>
+          <p class="stack">Python, Ollama (Qwen3), FastAPI, React, SQLite, Docker, développé avec Claude Code</p>
+          <div class="links"><a href="https://github.com/Ghaith-Saidani/local-agents" target="_blank" rel="noopener">Voir le code</a></div>
+        </div>
+        <ul>
+          <li>Agents spécialisés : recherche web, code, opérations PC, planification</li>
+          <li>Routage entre LLM local et modèles cloud gratuits, avec repli automatique</li>
+          <li>Mémoire par embeddings et <span class="fact">fine-tuning LoRA</span> évalué sur un jeu de test dédié</li>
+          <li>Sandbox Docker sans réseau et <span class="fact">137 tests</span></li>
+        </ul>
+      </article>
 
-  <article class="project">
-    <div class="p-head">
-      <h3>KBR — plateforme data et détection d'anomalies</h3>
-      <span class="year">2026</span>
-    </div>
-    <p class="sum">Plateforme complète développée pendant mon stage de fin d'études, de la collecte des données jusqu'aux tableaux de bord.</p>
-    <ul>
-      <li>Pipelines de données batch et streaming avec <strong>contrôles qualité</strong></li>
-      <li>Scores de risque par <strong>Isolation Forest</strong>, mis à jour automatiquement</li>
-      <li>Monitoring Grafana (latence, erreurs) et <strong>310 tests</strong></li>
-    </ul>
-    <div class="p-foot">
-      <span class="stack">FastAPI · PostgreSQL · React · Scikit-learn · Grafana</span>
-      <span class="p-links"><a href="https://kbr-five.vercel.app" target="_blank" rel="noopener">Démo →</a><a href="https://github.com/Ghaith-Saidani/KBR" target="_blank" rel="noopener">Code →</a></span>
-    </div>
-  </article>
+      <article class="proj">
+        <div>
+          <h3>KBR, plateforme data et scores de risque</h3>
+          <p class="when">2026, stage de fin d'études</p>
+          <p>Une plateforme complète pour une association : collecte des données, traitement, détection des comportements anormaux et tableaux de bord pour l'équipe.</p>
+          <p class="stack">FastAPI, PostgreSQL, React/TypeScript, Scikit-learn, Prometheus, Grafana</p>
+          <div class="links">
+            <a href="https://kbr-five.vercel.app" target="_blank" rel="noopener">Voir la démo</a>
+            <a href="https://github.com/Ghaith-Saidani/KBR" target="_blank" rel="noopener">Voir le code</a>
+          </div>
+        </div>
+        <ul>
+          <li>Pipelines batch et streaming sur journaux HTTP et événements métier</li>
+          <li>Scores de risque par <span class="fact">Isolation Forest</span>, recalculés automatiquement</li>
+          <li>Suivi de la latence p95 et des erreurs dans Grafana</li>
+          <li><span class="fact">310 tests</span> pytest, Docker Compose</li>
+        </ul>
+      </article>
 
-  <article class="project">
-    <div class="p-head">
-      <h3>Prédiction du churn — pipeline MLOps</h3>
-      <span class="year">2025</span>
-    </div>
-    <p class="sum">Prédire quels clients vont partir, avec un modèle industrialisé de l'entraînement à la mise en service.</p>
-    <ul>
-      <li>Random Forest avec rééquilibrage : <strong>ROC-AUC 0,89 · F1 0,84</strong></li>
-      <li>Suivi des expériences et versions de modèles avec <strong>MLflow</strong></li>
-      <li>API conteneurisée, CI/CD et interface Streamlit</li>
-    </ul>
-    <div class="p-foot">
-      <span class="stack">MLflow · Scikit-learn · Docker · FastAPI · Streamlit</span>
-      <span class="p-links"><a href="https://github.com/Ghaith-Saidani/MLflow" target="_blank" rel="noopener">Code →</a></span>
-    </div>
-  </article>
+      <article class="proj">
+        <div>
+          <h3>Prédire le départ des clients, de l'entraînement à l'API</h3>
+          <p class="when">2025</p>
+          <p>Un modèle de churn sur des données télécom, industrialisé avec MLflow : chaque entraînement est tracé, versionné et servi par une API.</p>
+          <p class="stack">Scikit-learn, MLflow, FastAPI, Streamlit, Docker, Elasticsearch</p>
+          <div class="links"><a href="https://github.com/Ghaith-Saidani/MLflow" target="_blank" rel="noopener">Voir le code</a></div>
+        </div>
+        <ul>
+          <li>Random Forest avec rééquilibrage SMOTEENN</li>
+          <li><span class="fact">ROC-AUC 0,89</span> et <span class="fact">F1 0,84</span></li>
+          <li>API conteneurisée, CI/CD et interface Streamlit</li>
+        </ul>
+      </article>
 
-  <article class="project">
-    <div class="p-head">
-      <h3>Due diligence crypto — évaluation des risques</h3>
-      <span class="year">2026</span>
-    </div>
-    <p class="sum">Évaluer automatiquement les risques d'un projet crypto à partir de sources multiples.</p>
-    <ul>
-      <li>Collecte web, NLP et <strong>RAG</strong> pour analyser les documents</li>
-      <li>Stockage relationnel et graphe (PostgreSQL, Neo4j)</li>
-    </ul>
-    <div class="p-foot">
-      <span class="stack">LangChain · RAG · Neo4j · PostgreSQL</span>
-      <span class="p-links"><a href="https://github.com/eya-sheikhrouhou/Due_Diligence" target="_blank" rel="noopener">Code →</a></span>
-    </div>
-  </article>
-</section>
+      <article class="proj">
+        <div>
+          <h3>Due diligence crypto automatisée</h3>
+          <p class="when">2026, projet d'équipe</p>
+          <p>Évaluer les risques d'un projet crypto en croisant des sources web, des documents et un graphe de relations.</p>
+          <p class="stack">LangChain, RAG, NLP, Neo4j, PostgreSQL</p>
+          <div class="links"><a href="https://github.com/eya-sheikhrouhou/Due_Diligence" target="_blank" rel="noopener">Voir le code</a></div>
+        </div>
+        <ul>
+          <li>Collecte multi-sources par scraping</li>
+          <li>Analyse documentaire par <span class="fact">RAG</span></li>
+          <li>Stockage relationnel et graphe</li>
+        </ul>
+      </article>
 
-<section id="experience">
-  <h2>Expérience</h2>
-
-  <div class="row">
-    <div class="date">Juin – déc. 2026</div>
-    <div>
-      <h3>KBR — Knights of Bizertin Rise</h3>
-      <div class="role">Stage de fin d'études · Data, IA et full stack</div>
-      <p class="desc">Plateforme complète (FastAPI, PostgreSQL, React), pipelines de données avec contrôles qualité, détection d'anomalies et suivi d'indicateurs (Prometheus, Grafana).</p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="date">Janv. – août 2026</div>
-    <div>
-      <h3>Starz Electronics</h3>
-      <div class="role">Développeur Data / Infrastructure · Freelance</div>
-      <p class="desc">Outils Python pour automatiser la réconciliation des factures et la gestion des stocks, avec contrôles de cohérence.</p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="date">Juin – août 2025</div>
-    <div>
-      <h3>Capgemini Engineering</h3>
-      <div class="role">Stage Data / ML Engineer &amp; Computer Vision</div>
-      <p class="desc">Extraction d'informations à partir de documents (OpenCV, Tesseract, LayoutLM, LLM Qwen) et tableau de bord Power BI de suivi.</p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="date">Juil. – août 2024</div>
-    <div>
-      <h3>STMicroelectronics</h3>
-      <div class="role">Stage Développement Logiciel</div>
-      <p class="desc">Proof of concept de migration d'un outil industriel de Java/JavaFX vers C++/Qt.</p>
     </div>
   </div>
 </section>
 
-<section id="competences">
-  <h2>Compétences</h2>
-  <dl class="skills">
-    <dt>Données</dt><dd>Python (Pandas, NumPy), SQL, R, PostgreSQL, BigQuery, Airflow, dbt, Spark</dd>
-    <dt>ML &amp; IA</dt><dd>Scikit-learn, PyTorch, XGBoost, NLP, LLM, RAG, LangChain, LangGraph, Ollama</dd>
-    <dt>Statistiques</dt><dd>Tests d'hypothèses, régression, ACP, séries temporelles (ARIMA), Monte-Carlo</dd>
-    <dt>MLOps</dt><dd>MLflow, Docker, FastAPI, GitLab CI, pytest, Git, Linux, AWS</dd>
-    <dt>Visualisation</dt><dd>Power BI (DAX, Power Query), Grafana, Streamlit</dd>
-    <dt>Langues</dt><dd>Français C1 · Anglais C1</dd>
-  </dl>
+<section id="parcours">
+  <div class="wrap">
+    <h2>Parcours</h2>
+    <div class="tl">
+      <div class="job">
+        <span class="date">juin à déc.<br>2026</span>
+        <h3>KBR, Knights of Bizertin Rise</h3>
+        <div class="what">Stage de fin d'études en data, IA et développement full stack</div>
+        <p>Cadrage des besoins, plateforme FastAPI/PostgreSQL/React, pipelines avec contrôles qualité, détection d'anomalies et monitoring.</p>
+      </div>
+      <div class="job">
+        <span class="date">janv. à août<br>2026</span>
+        <h3>Starz Electronics</h3>
+        <div class="what">Développeur data et infrastructure, en freelance</div>
+        <p>Outils Python qui automatisent la réconciliation des factures et la gestion des stocks, avec contrôles de cohérence.</p>
+      </div>
+      <div class="job">
+        <span class="date">juin à août<br>2025</span>
+        <h3>Capgemini Engineering</h3>
+        <div class="what">Stage data / ML engineer et computer vision</div>
+        <p>Extraction d'informations à partir de documents scannés (OpenCV, Tesseract, LayoutLM, LLM Qwen) et suivi dans Power BI.</p>
+      </div>
+      <div class="job">
+        <span class="date">juil. à août<br>2024</span>
+        <h3>STMicroelectronics</h3>
+        <div class="what">Stage en développement logiciel</div>
+        <p>Preuve de concept de migration d'un outil industriel de Java/JavaFX vers C++/Qt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outils">
+  <div class="wrap">
+    <h2>Outils</h2>
+    <div class="sheet tools">
+      <div><h3>Données</h3><p>Python, Pandas, NumPy, SQL, PostgreSQL, BigQuery, Airflow, dbt, Spark, R</p></div>
+      <div><h3>Machine learning et IA</h3><p>Scikit-learn, PyTorch, XGBoost, Isolation Forest, NLP, LLM, RAG, LangChain, LangGraph, Ollama</p></div>
+      <div><h3>Statistiques</h3><p>Tests d'hypothèses, régression, ACP, séries temporelles et ARIMA, Monte-Carlo</p></div>
+      <div><h3>MLOps</h3><p>MLflow, Docker, FastAPI, GitLab CI, pytest, Git, Linux, AWS</p></div>
+      <div><h3>Restitution</h3><p>Power BI (DAX, Power Query), Grafana, Streamlit</p></div>
+      <div><h3>Langues</h3><p>Français et anglais, niveau C1</p></div>
+    </div>
+  </div>
 </section>
 
 <section id="formation">
-  <h2>Formation</h2>
-  <div class="row">
-    <div class="date">2025 – 2026</div>
-    <div>
-      <h3>3iL Ingénieurs — Limoges</h3>
-      <div class="role">Master 2 · Manager de solutions digitales et data (RNCP 7)</div>
+  <div class="wrap">
+    <h2>Formation</h2>
+    <div class="edu">
+      <div class="sheet">
+        <span class="yrs">2025 – 2026</span>
+        <h3>3iL Ingénieurs, Limoges</h3>
+        <p>Master 2 Manager de solutions digitales et data, RNCP niveau 7</p>
+      </div>
+      <div class="sheet">
+        <span class="yrs">2021 – 2026</span>
+        <h3>ESPRIT, Tunis</h3>
+        <p>Diplôme d'ingénieur en informatique, spécialisation data science, CTI et EUR-ACE</p>
+      </div>
     </div>
-  </div>
-  <div class="row">
-    <div class="date">2021 – 2026</div>
-    <div>
-      <h3>ESPRIT — Tunis</h3>
-      <div class="role">Diplôme d'ingénieur informatique · Spécialisation Data Science (CTI / EUR-ACE)</div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="date">Certifications</div>
-    <div class="role">NVIDIA DLI (NLP, Deep Learning) · AWS Academy Cloud Foundations · Bloc Big Data (RNCP, 3iL)</div>
+    <p class="certs"><strong>Certifications :</strong> NVIDIA DLI (NLP, deep learning), AWS Academy Cloud Foundations, bloc Big Data validé (RNCP, 3iL).</p>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>Je cherche un <strong>CDI</strong> en Data Science, Data Engineering ou IA. Disponible immédiatement, basé en Île-de-France.</p>
-  <div class="buttons">
-    <a class="btn main" href="mailto:ghaithx@hotmail.fr">ghaithx@hotmail.fr</a>
-    <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
+  <div class="wrap">
+    <h2>Vous cherchez un data scientist ?</h2>
+    <p>Je suis disponible tout de suite pour un CDI en data science, data engineering ou IA, en Île-de-France ou ailleurs en France.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:ghaithx@hotmail.fr">ghaithx@hotmail.fr</a>
+      <a class="btn" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </section>
 
-</main>
+<footer><div class="wrap">Ghaith Saidani, 2026</div></footer>
 
-<footer><div class="wrap">© 2026 Ghaith Saidani</div></footer>
+<script>
+(function(){
+  const svg=document.getElementById('chart'), countEl=document.getElementById('count');
+  const W=560,H=280,PAD={l:8,r:8,t:16,b:24},N=140,WIN=20,K=3;
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
 
+  function series(){
+    const y=[];const phase=Math.random()*6;
+    for(let i=0;i<N;i++) y.push(50+12*Math.sin(i/11+phase)+4*Math.sin(i/3.7)+randn()*2.2);
+    const k=3+Math.floor(Math.random()*2);
+    for(let j=0;j<k;j++){const i=WIN+5+Math.floor(Math.random()*(N-WIN-10));y[i]+=(Math.random()<.5?-1:1)*(16+Math.random()*12);}
+    return y;
+  }
+  function detect(y){
+    const mean=[],sd=[],hits=[];
+    for(let i=0;i<N;i++){
+      if(i<WIN){mean.push(null);sd.push(null);continue;}
+      const w=y.slice(i-WIN,i);const m=w.reduce((a,b)=>a+b,0)/WIN;
+      const s=Math.sqrt(w.reduce((a,b)=>a+(b-m)**2,0)/(WIN-1));
+      mean.push(m);sd.push(s);
+      if(Math.abs((y[i]-m)/s)>K) hits.push(i);
+    }
+    return {mean,sd,hits};
+  }
+  function draw(){
+    while(svg.lastChild && svg.lastChild.tagName!=='desc') svg.removeChild(svg.lastChild);
+    const y=series(),{mean,sd,hits}=detect(y);
+    const lo=Math.min(...y)-6,hi=Math.max(...y)+6;
+    const X=i=>PAD.l+i*(W-PAD.l-PAD.r)/(N-1);
+    const Y=v=>PAD.t+(hi-v)*(H-PAD.t-PAD.b)/(hi-lo);
+    let up='',dn='',mp='';
+    for(let i=WIN;i<N;i++){up+=`${X(i)},${Y(mean[i]+K*sd[i])} `;dn=`${X(i)},${Y(mean[i]-K*sd[i])} `+dn;mp+=`${X(i)},${Y(mean[i])} `;}
+    svg.appendChild(el('polygon',{class:'band',points:up+dn}));
+    svg.appendChild(el('polyline',{class:'mean',points:mp}));
+    svg.appendChild(el('line',{class:'axis',x1:PAD.l,x2:W-PAD.r,y1:H-PAD.b+8,y2:H-PAD.b+8}));
+    const line=el('polyline',{class:'line draw',points:y.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')});
+    svg.appendChild(line);
+    const len=line.getTotalLength?line.getTotalLength():2000;line.style.setProperty('--len',len);
+    hits.forEach((i,n)=>{
+      const g=el('g',{class:'pop',style:`transform-origin:${X(i)}px ${Y(y[i])}px;animation-delay:${1.2+n*.15}s`});
+      g.appendChild(el('circle',{class:'ring',cx:X(i),cy:Y(y[i]),r:9}));
+      g.appendChild(el('circle',{class:'hit',cx:X(i),cy:Y(y[i]),r:3.5}));
+      const z=((y[i]-mean[i])/sd[i]).toFixed(1);
+      const t=el('text',{class:'tag',x:Math.min(X(i)+12,W-60),y:Y(y[i])+(y[i]>mean[i]?-8:16)});
+      t.textContent=`z = ${z}`;g.appendChild(t);
+      svg.appendChild(g);
+    });
+    countEl.textContent=`${hits.length} anomalie${hits.length>1?'s':''} sur ${N} points`;
+  }
+  document.getElementById('regen').addEventListener('click',draw);
+  draw();
+})();
+</script>
 </body>
 </html>
