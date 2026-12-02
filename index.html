@@ -8,6 +8,7 @@
 <meta property="og:title" content="Ghaith Saidani, data scientist et AI engineer">
 <meta property="og:description" content="Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
 <meta property="og:url" content="https://ghaith-saidani.github.io/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/100580313?v=4&amp;s=400">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -58,6 +59,8 @@
   /* hero */
   .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:56px 0 96px}
   @media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:24px}}
+  .photo{display:block;width:132px;height:132px;object-fit:cover;border-radius:50%;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--signal);margin-bottom:28px;background:#fff}
+  @media(max-width:900px){.photo{width:108px;height:108px}}
   h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,8vw,5.6rem);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 96}
   .role{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:400;color:var(--muted);margin-top:18px;letter-spacing:-.01em}
   .pitch{max-width:34em;margin:26px 0 22px}
@@ -178,6 +181,7 @@
 
   <div class="hero">
     <div>
+      <img class="photo" src="https://avatars.githubusercontent.com/u/100580313?v=4&amp;s=400" width="132" height="132" alt="Photo de Ghaith Saidani">
       <h1>Ghaith<br>Saidani</h1>
       <p class="role"><span class="fr">Data scientist et AI engineer</span><span class="en">Data scientist and AI engineer</span></p>
       <p class="pitch fr">Je construis des modèles qui repèrent ce qui cloche dans les données, des agents IA
@@ -432,7 +436,7 @@
   const META={fr:{title:'Ghaith Saidani, data scientist et AI engineer',desc:"Ghaith Saidani, ingénieur data scientist et AI engineer (Bac+5). Détection d'anomalies, LLM et agents IA, pipelines de données. Disponible pour un CDI en France."},
               en:{title:'Ghaith Saidani, data scientist and AI engineer',desc:'Ghaith Saidani, data scientist and AI engineer with a master\'s-level engineering degree. Anomaly detection, LLMs and AI agents, data pipelines. Available for a full-time role in France.'}};
   function setLang(l,save){
-    document.documentElement.lang=l;document.title=META[l].title;
+    document.documentElement.lang=l;document.title=META[l].title;document.querySelector('.photo').alt=l==='en'?'Photo of Ghaith Saidani':'Photo de Ghaith Saidani';
     document.querySelector('meta[name=description]').content=META[l].desc;
     document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
     if(countEl.dataset.n!==undefined) label();
