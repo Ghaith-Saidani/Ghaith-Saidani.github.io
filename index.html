@@ -1,249 +1,340 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghaith Saidani - Data Science Portfolio</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-blue': '#1089FF',
-                        'dark-bg': '#0A192F',
-                        'light-slate': '#CCD6F6',
-                        'light-gray': '#8892B0',
-                        'accent-green': '#64FFDA',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        '3xl': '0 10px 30px -15px rgba(2, 12, 27, 0.7)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom styles for aesthetic */
-        body {
-            background-color: #0A192F;
-            color: #CCD6F6;
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        .section-heading {
-            position: relative;
-            font-size: 2.5rem;
-            color: #CCD6F6;
-        }
-
-        .section-heading::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -5px;
-            width: 80px;
-            height: 4px;
-            background-color: #64FFDA;
-            border-radius: 9999px;
-        }
-
-        .project-card:hover .project-title {
-            color: #64FFDA;
-            transition: color 0.3s;
-        }
-
-        .btn-link {
-            color: #64FFDA;
-            border: 1px solid #64FFDA;
-            padding: 0.5rem 1rem;
-            border-radius: 0.375rem;
-            transition: all 0.3s;
-        }
-
-        .btn-link:hover {
-            background-color: rgba(100, 255, 218, 0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghaith Saidani — Data Scientist & AI Engineer</title>
+<meta name="description" content="Ghaith Saidani, ingénieur Data Scientist / AI Engineer (Bac+5). Machine learning, LLM, agents IA, pipelines de données. Disponible immédiatement pour un CDI, mobile partout en France.">
+<meta property="og:title" content="Ghaith Saidani — Data Scientist & AI Engineer">
+<meta property="og:description" content="Machine learning, LLM et agents IA, pipelines de données. Disponible pour un CDI en France.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghaith-saidani.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1120; --bg2:#111a2e; --card:#131d33; --line:#22304d;
+    --text:#e6ebf5; --muted:#94a3b8; --accent:#5eead4; --accent2:#818cf8;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,17,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-family:var(--mono);font-weight:500;color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  @media(max-width:720px){.links{display:none}}
+  /* hero */
+  .hero{padding:110px 0 90px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--accent);border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.08);padding:6px 14px;border-radius:999px;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(94,234,212,.2)}
+  h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:680px;color:var(--muted);font-size:1.12rem;margin:24px 0 36px}
+  .lead b{color:var(--text);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.2s}
+  .btn.primary{background:var(--accent);color:#04221d}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn svg{width:18px;height:18px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg2)}
+  .stat strong{display:block;font-size:1.6rem;font-weight:700}
+  .stat span{color:var(--muted);font-size:.88rem}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .kicker{font-family:var(--mono);color:var(--accent);font-size:.85rem;margin-bottom:8px}
+  h2{font-size:2rem;font-weight:700;letter-spacing:-.01em;margin-bottom:36px}
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:820px){.projects{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;transition:.25s}
+  .card:hover{border-color:rgba(94,234,212,.5);transform:translateY(-3px)}
+  .card.featured{grid-column:1/-1;background:linear-gradient(135deg,#132238,#171d3a)}
+  .card .tag{font-family:var(--mono);font-size:.78rem;color:var(--accent2);margin-bottom:10px}
+  .card h3{font-size:1.3rem;font-weight:700;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.96rem}
+  .card ul{color:var(--muted);font-size:.94rem;margin:12px 0 0 18px}
+  .card ul li{margin-bottom:4px}
+  .card ul b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .chip{font-family:var(--mono);font-size:.76rem;color:var(--accent);background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.2);padding:3px 10px;border-radius:6px}
+  .card .actions{margin-top:auto;display:flex;gap:18px;font-size:.92rem;font-weight:600}
+  .card .actions a{color:var(--accent)}
+  .card .actions a:hover{text-decoration:underline}
+  /* timeline */
+  .tl{position:relative;margin-left:8px;border-left:2px solid var(--line)}
+  .job{position:relative;padding:0 0 40px 32px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .job .when{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+  .job h3{font-size:1.12rem;font-weight:700;margin:2px 0}
+  .job h3 span{color:var(--accent)}
+  .job .role{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+  .job ul{color:var(--muted);font-size:.94rem;margin-left:18px}
+  .job ul li{margin-bottom:4px}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:820px){.skills{grid-template-columns:1fr}}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .sk h3{font-size:1rem;margin-bottom:12px}
+  .sk .chips{margin:0}
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.edu{grid-template-columns:1fr}}
+  .edu div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .edu h3{font-size:1.05rem}
+  .edu p{color:var(--muted);font-size:.93rem}
+  .edu .when{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+  .certs{margin-top:20px;color:var(--muted);font-size:.93rem}
+  .certs b{color:var(--text)}
+  /* contact */
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  .contact .cta{justify-content:center}
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
 </head>
+<body>
 
-<body class="antialiased">
-    <!-- Header/Navigation -->
-    <header class="sticky top-0 z-50 bg-dark-bg bg-opacity-90 backdrop-blur-sm shadow-lg">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <h1 class="text-3xl font-bold text-accent-green">Ghaith.AI</h1>
-            <div class="space-x-4">
-                <a href="#about" class="text-light-slate hover:text-accent-green transition duration-300">About</a>
-                <a href="#skills" class="text-light-slate hover:text-accent-green transition duration-300">Skills</a>
-                <a href="#projects" class="text-light-slate hover:text-accent-green transition duration-300">Projects</a>
-                <a href="#contact" class="btn-link">Contact</a>
-            </div>
-        </nav>
-    </header>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">ghaith.saidani</a>
+    <div class="links">
+      <a href="#projets">Projets</a>
+      <a href="#experience">Expérience</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>Disponible immédiatement · CDI · Mobile partout en France</div>
+    <h1>Ghaith Saidani<br><span class="grad">Data Scientist &amp; AI Engineer</span></h1>
+    <p class="lead">
+      Ingénieur data (ESPRIT, <b>M2 3iL</b>, Bac+5) spécialisé en <b>Data Science</b>. Je conçois des outils data
+      de bout en bout : <b>machine learning</b> et détection d'anomalies, <b>LLM, RAG et agents IA</b>,
+      pipelines de données en Python/SQL, et restitution claire (Power BI, Grafana, Streamlit).
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn ghost" href="mailto:ghaithx@hotmail.fr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        ghaithx@hotmail.fr
+      </a>
+      <a class="btn ghost" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>6+ mois</strong><span>d'expérience en data</span></div>
+      <div class="stat"><strong>4</strong><span>expériences pro (KBR, Starz, Capgemini, ST)</span></div>
+      <div class="stat"><strong>Bac+5</strong><span>double diplôme ESPRIT / 3iL</span></div>
+      <div class="stat"><strong>FR · EN</strong><span>Français C1 · Anglais C1</span></div>
+    </div>
+  </div>
+</header>
 
-        <!-- 1. Hero Section -->
-        <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center pt-24 pb-16">
-            <p class="text-accent-green text-xl mb-4">Hi, my name is</p>
-            <h2 class="text-6xl sm:text-7xl font-extrabold text-light-slate mb-4">Ghaith Saidani.</h2>
-            <h3 class="text-4xl sm:text-5xl font-bold text-light-gray mb-8">I build intelligent data solutions.</h3>
-            <p class="max-w-xl text-lg text-light-gray mb-12">
-                Computer Science Engineering student specializing in Data Science and pursuing a dual degree in MS2D. I am passionate about **AI, Machine Learning, and MLOps**, seeking a final-year internship to apply deep technical skills.
-            </p>
-            <a href="#projects" class="btn-link text-lg px-6 py-3 shadow-md hover:shadow-lg">
-                View My Projects
-            </a>
-        </section>
+<section id="projets">
+  <div class="wrap">
+    <div class="kicker">01 — Projets</div>
+    <h2>Projets sélectionnés</h2>
+    <div class="projects">
 
-        <!-- 2. About Section -->
-        <section id="about" class="py-24">
-            <h2 class="section-heading mb-12">About Me</h2>
-            <div class="grid md:grid-cols-2 gap-12 items-start">
-                <div>
-                    <p class="text-light-gray mb-6">
-                        I am a highly motivated Computer Science Engineering student based in **Limoges, France**, with a strong focus on Data Science and Digital Solutions Management. My technical journey has led me to specialize in building robust, end-to-end AI applications.
-                    </p>
-                    <p class="text-light-gray mb-6">
-                        During my internship at **Capgemini Engineering**, I developed an innovative information extraction system using OCR, OpenCV, and cutting-edge NLP Transformers like **LayoutLM and LLM Qwen**. I am skilled in transforming complex data problems into functional, scalable prototypes using Python and Streamlit.
-                    </p>
-                    <p class="text-light-gray mb-8">
-                        My expertise spans from low-level performance optimization (like my work migrating Java/JavaFX to QML/C++/Qt at **STMicroelectronics**) to complex deep learning implementations (VAE, Diffusion Models). I am actively looking for a final-year internship opportunity.
-                    </p>
-                    <a href="mailto:ghaithx@hotmail.fr" class="btn-link">
-                        Get in Touch
-                    </a>
-                </div>
-                <div class="relative w-full h-auto flex justify-center">
-                    <!-- Placeholder for professional image (using a large letter G as a placeholder) -->
-                    <div class="w-64 h-64 bg-accent-green bg-opacity-10 border-4 border-accent-green rounded-xl flex items-center justify-center shadow-3xl">
-                        <span class="text-9xl font-bold text-accent-green">G</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <article class="card featured">
+        <div class="tag">Agents IA · LLM local · 2026</div>
+        <h3>Vision — Assistant IA multi-agents local-first</h3>
+        <p>Système d'agents qui tourne entièrement sur un PC grâce à Ollama : il garde la mémoire des échanges, fait des recherches web avec sources citées, travaille sur du code dans une copie isolée et demande une validation avant toute action risquée.</p>
+        <ul>
+          <li><b>Architecture multi-agents</b> : orchestrateur, chercheur web, agent codeur, opérateur PC, planificateur</li>
+          <li><b>Routage de modèles</b> : LLM local (Qwen3-4B) en priorité, repli sur LLM cloud (Gemini, Groq)</li>
+          <li><b>Mémoire persistante</b> : SQLite + embeddings, recherche vectorielle NumPy</li>
+          <li><b>Fine-tuning LoRA</b> sur GPU Kaggle, évalué sur un jeu de test dédié</li>
+          <li><b>Sécurité</b> : sandbox Docker sans réseau, niveaux de permission, 137 tests pytest</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">FastAPI</span><span class="chip">React/TS</span><span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">LoRA</span><span class="chip">Claude Code</span>
+        </div>
+        <div class="actions"><a href="https://github.com/Ghaith-Saidani/local-agents" target="_blank" rel="noopener">Code source →</a></div>
+      </article>
 
-        <!-- 3. Technical Skills Section -->
-        <section id="skills" class="py-24">
-            <h2 class="section-heading mb-12">Technical Expertise</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="card">
+        <div class="tag">Full stack · ML · Monitoring · 2026</div>
+        <h3>KBR — Plateforme data &amp; détection d'anomalies</h3>
+        <p>Plateforme complète réalisée pendant mon stage de fin d'études : collecte, exploitation et restitution des données pour les équipes métier.</p>
+        <ul>
+          <li>Pipelines batch et streaming (journaux HTTP, événements métier) avec contrôles qualité</li>
+          <li>Scores de risque par <b>Isolation Forest</b>, actualisés automatiquement</li>
+          <li>Suivi Prometheus/Grafana (latence p95, erreurs) · <b>310 tests pytest</b></li>
+        </ul>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Scikit-learn</span><span class="chip">Grafana</span>
+        </div>
+        <div class="actions">
+          <a href="https://kbr-five.vercel.app" target="_blank" rel="noopener">Démo en ligne →</a>
+          <a href="https://github.com/Ghaith-Saidani/KBR" target="_blank" rel="noopener">Code source →</a>
+        </div>
+      </article>
 
-                <!-- Core Languages -->
-                <div class="bg-dark-bg p-6 rounded-xl shadow-3xl border border-gray-800">
-                    <h3 class="text-2xl font-semibold text-light-slate mb-4">Core Languages</h3>
-                    <ul class="text-light-gray space-y-2 list-disc list-inside">
-                        <li>Python (Pandas, NumPy, Scikit-learn)</li>
-                        <li>C / C++</li>
-                        <li>Java</li>
-                        <li>R, SQL</li>
-                        <li>JavaScript, QML/Qt</li>
-                    </ul>
-                </div>
+      <article class="card">
+        <div class="tag">MLOps · Machine learning · 2025</div>
+        <h3>Prédiction du churn — pipeline MLOps</h3>
+        <p>Modèle de prédiction du départ client industrialisé de bout en bout, de l'entraînement au service.</p>
+        <ul>
+          <li>Rééquilibrage SMOTEENN + Random Forest : <b>ROC-AUC 0,89 · F1 0,84</b></li>
+          <li>Suivi d'expériences et registre de modèles MLflow</li>
+          <li>API FastAPI conteneurisée, CI/CD, interface Streamlit, logs Elasticsearch</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">MLflow</span><span class="chip">Scikit-learn</span><span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span>
+        </div>
+        <div class="actions"><a href="https://github.com/Ghaith-Saidani/MLflow" target="_blank" rel="noopener">Code source →</a></div>
+      </article>
 
-                <!-- AI/ML/Deep Learning -->
-                <div class="bg-dark-bg p-6 rounded-xl shadow-3xl border border-gray-800">
-                    <h3 class="text-2xl font-semibold text-light-slate mb-4">AI, ML & NLP</h3>
-                    <ul class="text-light-gray space-y-2 list-disc list-inside">
-                        <li>Keras, PyTorch, Hugging Face</li>
-                        <li>Generative Models (VAE, Diffusion)</li>
-                        <li>Transformers (LayoutLM, LLM Qwen)</li>
-                        <li>Tesseract, OpenCV (Computer Vision)</li>
-                        <li>librosa, Streamlit</li>
-                    </ul>
-                </div>
+      <article class="card">
+        <div class="tag">NLP · RAG · 2026</div>
+        <h3>Due diligence crypto — évaluation des risques</h3>
+        <p>Évaluation automatisée des risques d'un projet crypto à partir de sources multiples.</p>
+        <ul>
+          <li>Collecte multi-sources (scraping), NLP et <b>RAG</b> pour l'analyse documentaire</li>
+          <li>Stockage relationnel et graphe (PostgreSQL, Neo4j)</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Neo4j</span><span class="chip">PostgreSQL</span>
+        </div>
+        <div class="actions"><a href="https://github.com/eya-sheikhrouhou/Due_Diligence" target="_blank" rel="noopener">Code source →</a></div>
+      </article>
 
-                <!-- DevOps & Tools -->
-                <div class="bg-dark-bg p-6 rounded-xl shadow-3xl border border-gray-800">
-                    <h3 class="text-2xl font-semibold text-light-slate mb-4">MLOps & Tools</h3>
-                    <ul class="text-light-gray space-y-2 list-disc list-inside">
-                        <li>Docker (Containerization)</li>
-                        <li>MLflow (Experiment Tracking)</li>
-                        <li>FastAPI (Model Deployment)</li>
-                        <li>GitHub Actions (CI/CD)</li>
-                        <li>Elasticsearch, Kibana, MySQL</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+      <article class="card">
+        <div class="tag">Statistiques · R · 2025</div>
+        <h3>Séries temporelles, régression et Monte-Carlo</h3>
+        <p>Tests d'hypothèses et régressions multiples ; séries temporelles (saisonnalité, ruptures, test ADF, ARIMA) ; simulations de Monte-Carlo.</p>
+        <div class="chips">
+          <span class="chip">R</span><span class="chip">ARIMA</span><span class="chip">Monte-Carlo</span>
+        </div>
+      </article>
 
-        <!-- 4. Projects Section (The Portfolio Core) -->
-        <section id="projects" class="py-24">
-            <h2 class="section-heading mb-12">Featured Projects</h2>
-            <div class="space-y-16">
+    </div>
+  </div>
+</section>
 
-                <!-- Project 1: Crypto Due Diligence -->
-                <div class="project-card flex flex-col md:flex-row bg-dark-bg rounded-xl shadow-3xl overflow-hidden border border-gray-800">
-                    <div class="p-8 md:w-1/2">
-                        <div class="text-accent-green mb-2 text-sm font-mono">Data Science / NLP / ML</div>
-                        <h3 class="project-title text-3xl font-bold text-light-slate mb-4">Due Diligence Platform for Crypto Funds</h3>
-                        <p class="text-light-gray mb-6">
-                            Developed an end-to-end platform for automated crypto fund analysis, integrating advanced ML and NLP models to perform risk assessment and deliver real-time insights. Featured biometric authentication using the MTCNN deep learning model for secure access.
-                        </p>
-                        <div class="flex flex-wrap gap-3 mb-6 font-mono text-sm text-accent-green">
-                            <span>Python</span><span>ML/NLP</span><span>MTCNN</span><span>FastAPI</span>
-                        </div>
-                        <a href="https://github.com/Ghaith-Saidani" target="_blank" class="btn-link">View Repository</a>
-                    </div>
-                    <div class="md:w-1/2 bg-gray-900 flex items-center justify-center p-8">
-                        <svg class="w-24 h-24 text-accent-green opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9h-9"></path></svg>
-                    </div>
-                </div>
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">02 — Expérience</div>
+    <h2>Expérience professionnelle</h2>
+    <div class="tl">
+      <div class="job">
+        <div class="when">Juin 2026 — Déc. 2026</div>
+        <h3>Knights of Bizertin Rise <span>(KBR)</span></h3>
+        <div class="role">Stagiaire de fin d'études — Data, IA et développement full stack</div>
+        <ul>
+          <li>Cadrage des besoins métier et développement d'une plateforme complète (FastAPI, PostgreSQL, React/TypeScript)</li>
+          <li>Pipelines batch et streaming sur sources hétérogènes, avec contrôles de qualité</li>
+          <li>Détection d'anomalies (Isolation Forest) et suivi d'indicateurs avec Prometheus et Grafana</li>
+          <li>310 tests pytest, conteneurisation Docker Compose, documentation technique</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Janv. 2026 — Août 2026</div>
+        <h3>Starz Electronics</h3>
+        <div class="role">Développeur Data / Infrastructure — Freelance</div>
+        <ul>
+          <li>Outils Python (FastAPI, PostgreSQL) pour automatiser la réconciliation des factures et la gestion des stocks, avec contrôles de cohérence</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Juin 2025 — Août 2025</div>
+        <h3>Capgemini Engineering</h3>
+        <div class="role">Stagiaire Data / ML Engineer &amp; Computer Vision</div>
+        <ul>
+          <li>Pipeline d'extraction d'informations structurées à partir de documents (OpenCV, Tesseract, LayoutLM, LLM Qwen)</li>
+          <li>Indicateurs et tableau de bord Power BI de suivi des traitements, en Agile/Scrum</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="when">Juil. 2024 — Août 2024</div>
+        <h3>STMicroelectronics</h3>
+        <div class="role">Stagiaire Développement Logiciel</div>
+        <ul>
+          <li>Proof of concept de migration d'un outil industriel de Java/JavaFX vers C++/Qt/QML</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <!-- Project 2: Speech Emotion Recognition -->
-                <div class="project-card flex flex-col md:flex-row-reverse bg-dark-bg rounded-xl shadow-3xl overflow-hidden border border-gray-800">
-                    <div class="p-8 md:w-1/2">
-                        <div class="text-accent-green mb-2 text-sm font-mono">Deep Learning / Audio Processing / MLOps</div>
-                        <h3 class="project-title text-3xl font-bold text-light-slate mb-4">Speech Emotion Recognition System</h3>
-                        <p class="text-light-gray mb-6">
-                            Implemented and refined generative models (VAE, Diffusion) to enhance emotion classification accuracy on datasets like EmoDB/RAVDESS. The core system uses ResNet classifiers built in PyTorch, with the entire study documented using the CRISP-DM methodology.
-                        </p>
-                        <div class="flex flex-wrap gap-3 mb-6 font-mono text-sm text-accent-green">
-                            <span>PyTorch</span><span>VAE/Diffusion</span><span>ResNet</span><span>librosa</span>
-                        </div>
-                        <a href="https://github.com/Ghaith-Saidani" target="_blank" class="btn-link">View Repository</a>
-                    </div>
-                    <div class="md:w-1/2 bg-gray-900 flex items-center justify-center p-8">
-                        <svg class="w-24 h-24 text-accent-green opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v14m-6 3h6M12 10a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    </div>
-                </div>
+<section id="competences">
+  <div class="wrap">
+    <div class="kicker">03 — Compétences</div>
+    <h2>Compétences techniques</h2>
+    <div class="skills">
+      <div class="sk"><h3>Langages &amp; données</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">PostgreSQL</span><span class="chip">BigQuery</span><span class="chip">Airflow</span><span class="chip">dbt</span><span class="chip">Spark</span></div></div>
+      <div class="sk"><h3>Machine learning &amp; IA</h3><div class="chips">
+        <span class="chip">Scikit-learn</span><span class="chip">PyTorch</span><span class="chip">XGBoost</span><span class="chip">Isolation Forest</span><span class="chip">NLP</span><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Ollama</span></div></div>
+      <div class="sk"><h3>Statistiques</h3><div class="chips">
+        <span class="chip">Tests d'hypothèses</span><span class="chip">Régression</span><span class="chip">ACP</span><span class="chip">Séries temporelles</span><span class="chip">ARIMA</span><span class="chip">Monte-Carlo</span></div></div>
+      <div class="sk"><h3>MLOps &amp; ingénierie</h3><div class="chips">
+        <span class="chip">MLflow</span><span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">GitLab CI</span><span class="chip">pytest</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">AWS</span></div></div>
+      <div class="sk"><h3>Visualisation</h3><div class="chips">
+        <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Grafana</span><span class="chip">Streamlit</span></div></div>
+      <div class="sk"><h3>Méthodes</h3><div class="chips">
+        <span class="chip">Recueil des besoins</span><span class="chip">Agile/Scrum</span><span class="chip">Qualité des données</span><span class="chip">Documentation</span></div></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Project 3: MLOps Pipeline -->
-                <div class="project-card flex flex-col md:flex-row bg-dark-bg rounded-xl shadow-3xl overflow-hidden border border-gray-800">
-                    <div class="p-8 md:w-1/2">
-                        <div class="text-accent-green mb-2 text-sm font-mono">DevOps / CI/CD / Containerization</div>
-                        <h3 class="project-title text-3xl font-bold text-light-slate mb-4">MLOps Pipeline with MLflow & Docker</h3>
-                        <p class="text-light-gray mb-6">
-                            Designed and automated a complete MLOps workflow. This involved containerizing models with Docker, deploying them as REST APIs via FastAPI, and setting up automated CI/CD pipelines using GitHub Actions. Experiments and metrics were tracked seamlessly using MLflow and visualized in Kibana.
-                        </p>
-                        <div class="flex flex-wrap gap-3 mb-6 font-mono text-sm text-accent-green">
-                            <span>MLflow</span><span>Docker</span><span>FastAPI</span><span>GitHub Actions</span>
-                        </div>
-                        <a href="https://github.com/Ghaith-Saidani" target="_blank" class="btn-link">View Repository</a>
-                    </div>
-                    <div class="md:w-1/2 bg-gray-900 flex items-center justify-center p-8">
-                        <svg class="w-24 h-24 text-accent-green opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    </div>
-                </div>
+<section id="formation">
+  <div class="wrap">
+    <div class="kicker">04 — Formation</div>
+    <h2>Formation</h2>
+    <div class="edu">
+      <div>
+        <div class="when">2025 — 2026</div>
+        <h3>3iL Ingénieurs — Limoges</h3>
+        <p>Master 2 : Manager de solutions digitales et data (RNCP niveau 7)</p>
+      </div>
+      <div>
+        <div class="when">2021 — 2026</div>
+        <h3>ESPRIT — Tunis</h3>
+        <p>Diplôme d'ingénieur en informatique, spécialisation Data Science (CTI / EUR-ACE)</p>
+      </div>
+    </div>
+    <p class="certs"><b>Certifications :</b> NVIDIA DLI (NLP, Deep Learning) · AWS Academy Cloud Foundations · Bloc Big Data validé (RNCP, 3iL)</p>
+  </div>
+</section>
 
-            </div>
-        </section>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="kicker">05 — Contact</div>
+    <h2>Travaillons ensemble</h2>
+    <p>Je cherche un <b>CDI</b> en Data Science, Data Engineering ou AI/ML Engineering. Disponible immédiatement, basé en Île-de-France et mobile partout en France.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:ghaithx@hotmail.fr">M'écrire</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ghaith-saidani" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Ghaith-Saidani" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
 
-        <!-- 5. Contact Section -->
-        <section id="contact" class="py-24 text-center">
-            <h2 class="section-heading inline-block mb-12">Get In Touch</h2>
-            <p class="text-light-gray max-w-xl mx-auto mb-8">
-                I am currently seeking a final-year internship in Data Science or AI. If you have an exciting project or opportunity, please reach out!
-            </p>
-            <a href="mailto:ghaithx@hotmail.fr" class="btn-link text-lg px-8 py-3 font-semibold">
-                Say Hello
-            </a>
+<footer>© 2026 Ghaith Saidani</footer>
 
-            <!-- Social Links -->
-            <div class="flex justify-center space-x-6 mt-12 text-light-slate">
-                <a href="https://github.com/Ghaith-Saidani" target="_blank" class="hover:text-accent-green transition duration-300">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.167 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.371-1.343-3.371-1.343-.454-1.158-1.11-1.465-1.11-1.465-.908-.619.069-.605.069-.605 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.64.359-1.088.649-1.343-2.22-.257-4.555-1.11-4.555-4.927 0-1.088.39-1.98.103-2.68.212-1.002.823-1.894 1.546-2.094.63-.092 1.293-.053 1.933-.002.329.589.969.944 1.63 1.088.66.142 1.34.195 2.019.006 0 0 .19.866.69 1.53.5.66.96 1.088 1.488 1.088.528 0 1.02-.428 1.488-1.088.69-.66 1.09-1.552 1.09-2.68 0-3.826-2.335-4.67-4.555-4.927.289-.255.454-.61.546-1.088.66-.092 1.34-.145 2.019-.006.66.143 1.34.195 2.019.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.826-2.335 4.67-4.555 4.927.289.255.454.61.546 1.088.66-.092 1.34-.145 2.019-.006.002 0 .19-.866.69-1.53.5-.66.96-1.088 1.488-1.088.528 0 1.02.428 1.488 1.088.69.66 1.09 1.552 1.09 2.68 0 3.
+</body>
+</html>
